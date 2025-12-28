@@ -1,0 +1,19 @@
+﻿[
+  {
+    "id": "1",
+    "type": "photo",
+    "content": "/placeholder1.jpg",
+    "caption": "The calm before the storm",
+    "author": "Sofia",
+    "rotation": -2,
+    "timestamp": "2024-12-31T20:00:00Z"
+  },
+  {
+    "id": "2",
+    "type": "note",
+    "content": "I have never laughed so hard at a piece of cheese.",
+    "author": "Marcus",
+    "rotation": 3,
+    "timestamp": "2024-12-31T21:30:00Z"
+  }
+]
