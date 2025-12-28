@@ -22,7 +22,9 @@ export function MobileNav() {
 
   // Close menu on route change
   useEffect(() => {
-    setIsOpen(false);
+    if (isOpen) {
+      setIsOpen(false);
+    }
   }, [pathname]);
 
   return (

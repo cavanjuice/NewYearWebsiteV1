@@ -56,7 +56,7 @@ export function AccessGate({ isOpen, onClose }: AccessGateProps) {
                 The Password
               </h2>
               <p className="text-white/60 font-body text-lg italic max-w-xs mx-auto">
-                'To enter the archive, whisper the words we say before the first toast...'
+                &apos;To enter the archive, whisper the words we say before the first toast...&apos;
               </p>
             </div>
 
@@ -77,14 +77,14 @@ export function AccessGate({ isOpen, onClose }: AccessGateProps) {
                     exit={{ opacity: 0 }}
                     className="absolute -bottom-8 left-0 w-full text-center text-coral font-accent text-xs"
                   >
-                    That's not quite it. Try again.
+                    That&apos;s not quite it. Try again.
                   </motion.span>
                 )}
               </AnimatePresence>
             </form>
 
             <div className="text-white/20 font-accent text-[10px] tracking-widest">
-              HINT: IT'S "MIDNIGHT"
+              HINT: IT&apos;S &quot;MIDNIGHT&quot;
             </div>
           </div>
         </motion.div>

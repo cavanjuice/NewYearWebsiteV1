@@ -2,6 +2,44 @@
 
 import { useEffect, useRef } from "react";
 
+
+class Particle {
+  x: number;
+  y: number;
+  speedX: number;
+  speedY: number;
+  color: string;
+  size: number;
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+  colors: string[];
+
+  constructor(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, colors: string[]) {
+    this.canvas = canvas;
+    this.ctx = ctx;
+    this.colors = colors;
+    this.x = canvas.width / 2;
+    this.y = canvas.height / 2;
+    this.speedX = (Math.random() - 0.5) * 15;
+    this.speedY = (Math.random() - 0.5) * 15;
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+    this.size = Math.random() * 5 + 2;
+  }
+
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.size *= 0.95; // Shrink
+  }
+
+  draw() {
+    this.ctx.fillStyle = this.color;
+    this.ctx.beginPath();
+    this.ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    this.ctx.fill();
+  }
+}
+
 export function Confetti() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -18,22 +56,7 @@ export function Confetti() {
     const particles: Particle[] = [];
     const colors = ["#D4AF37", "#F5E6BE", "#FFFFFF"]; // Gold, Champagne, White
 
-    class Particle {
-      x: number;
-      y: number;
-      speedX: number;
-      speedY: number;
-      color: string;
-      size: number;
-
-      constructor() {
-        this.x = canvas!.width / 2;
-        this.y = canvas!.height / 2;
-        this.speedX = (Math.random() - 0.5) * 15;
-        this.speedY = (Math.random() - 0.5) * 15;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.size = Math.random() * 5 + 2;
-      }
+    
 
       update() {
         this.x += this.speedX;
@@ -51,7 +74,7 @@ export function Confetti() {
 
     // Create explosion
     for (let i = 0; i < 100; i++) {
-      particles.push(new Particle());
+      particles.push(new Particle(canvas, ctx, colors));
     }
 
     function animate() {
