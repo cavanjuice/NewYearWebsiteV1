@@ -1,0 +1,62 @@
+
+> acte-de-minuit@0.1.0 dev
+> next dev
+
+Ôû¦ Next.js 16.1.1 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.142.117.242:3000
+
+Ô£ô Starting...
+Ô£ô Ready in 2.2s
+node.exe : Ô¿» 
+./components/features/Confetti.tsx:61:13
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecif    
+ied: (Ô¿» ./component...fetti.tsx:6    
+1:13:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCom    
+mandError
+ 
+Parsing ecmascript source code failed
+[0m [90m 59 |[39m     
+ [90m 60 |[39m
+[31m[1m>[22m[39m[90m 61 |[39m       
+update() {
+ [90m    |[39m             
+[31m[1m^[22m[39m
+ [90m 62 |[39m         
+[36mthis[39m[33m.[39mx [33m+=[39m 
+[36mthis[39m[33m.[39mspeedX[33m;[39m
+ [90m 63 |[39m         
+[36mthis[39m[33m.[39my [33m+=[39m 
+[36mthis[39m[33m.[39mspeedY[33m;[39m
+ [90m 64 |[39m         
+[36mthis[39m[33m.[39msize [33m*=[39m 
+[35m0.95[39m[33m;[39m [90m// 
+Shrink[39m[0m
+
+Expected ';', '}' or <eof>
+
+Import traces:
+  Client Component Browser:
+    ./components/features/Confetti.tsx 
+[Client Component Browser]
+    ./components/features/AccessGate.tsx 
+[Client Component Browser]
+    ./app/page.tsx [Client Component Browser]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./components/features/Confetti.tsx 
+[Client Component SSR]
+    ./components/features/AccessGate.tsx 
+[Client Component SSR]
+    ./app/page.tsx [Client Component SSR]
+    ./app/page.tsx [Server Component]
+
+
+ GET / 500 in 942ms (compile: 637ms, render: 305ms)

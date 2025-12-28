@@ -1,7 +1,6 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
-
 
 class Particle {
   x: number;
@@ -56,29 +55,14 @@ export function Confetti() {
     const particles: Particle[] = [];
     const colors = ["#D4AF37", "#F5E6BE", "#FFFFFF"]; // Gold, Champagne, White
 
-    
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        this.size *= 0.95; // Shrink
-      }
-
-      draw() {
-        ctx!.fillStyle = this.color;
-        ctx!.beginPath();
-        ctx!.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx!.fill();
-      }
-    }
-
     // Create explosion
     for (let i = 0; i < 100; i++) {
       particles.push(new Particle(canvas, ctx, colors));
     }
 
     function animate() {
-      ctx!.clearRect(0, 0, canvas!.width, canvas!.height);
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = 0; i < particles.length; i++) {
         particles[i].update();
         particles[i].draw();
@@ -98,8 +82,10 @@ export function Confetti() {
 
     // Cleanup
     const handleResize = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        if (canvas) {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
     }
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
